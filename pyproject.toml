@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ap2-demo"
+version = "0.1.0"
+description = "A runnable proof-of-concept of Google's Agent Payments Protocol (AP2) v0.2 — five roles, real SD-JWT mandates, human-present and autonomous flows."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+keywords = ["ap2", "agentic-commerce", "payments", "sd-jwt", "agents"]
+
+dependencies = [
+    # Google's official AP2 reference SDK, pinned to a known-good commit.
+    # This PoC does NOT re-implement the protocol: mandate minting, delegation
+    # chains and constraint evaluation all run through the upstream SDK.
+    "ap2 @ git+https://github.com/google-agentic-commerce/AP2.git@e1ea56db72a6385bce3e5c1112b3a56ce60acb43",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "httpx>=0.27",
+    "rich>=13.7",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+# Optional: turns the shopping agent's natural-language front door on.
+# Everything else in this repo runs without an API key.
+llm = ["anthropic>=0.40"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+ap2-demo = "ap2_demo.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# typer's whole API is function calls in argument defaults.
+"src/ap2_demo/cli.py" = ["B008"]
