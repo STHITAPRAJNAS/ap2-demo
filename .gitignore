@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Locally generated ES256 keypairs for the demo roles (never commit keys).
+.ap2-keys/
+
+# Upstream SDK writes an operations log next to its install root.
+.logs/
+
+.env
